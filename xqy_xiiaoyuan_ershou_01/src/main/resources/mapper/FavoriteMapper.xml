@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.xxqqyy.mapper.FavoriteMapper">
+    <update id="changeIsDeleted">
+        update favorite
+        set is_deleted = 0
+        where product_id = #{id} and user_id = #{userId}
+    </update>
+    <select id="selectProductSimpleVOList" resultType="com.xxqqyy.domain.vo.ProductSimpleVO">
+
+    </select>
+    <select id="selectFavoriteByProductId" resultType="com.xxqqyy.domain.entity.Favorite">
+        select
+            id,
+
+            is_deleted
+        from
+            favorite
+        where
+            product_id = #{productId} and user_id = #{userId}
+    </select>
+</mapper>
